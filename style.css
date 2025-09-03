@@ -1,0 +1,155 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  color: #333;
+  overflow-x: hidden;
+}
+
+header {
+  background: #003366;
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+nav {
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+nav a {
+  color: rgb(229, 23, 23);
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #130202;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  margin-top: 5px;
+  right: 0;
+  background: #00b4d8;
+  transition: width 0.3s ease, right 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+  right: auto;
+}
+
+/* Hero Section */
+.hero {
+  background: url("https://images.thefishsite.com/fish/articles/harvested-pacu.jpg?scale.option=fill&scale.width=1200&scale.height=630&crop.width=1200&crop.height=630&crop.y=center&crop.x=center") no-repeat center center/cover;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 5px black;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Cards */
+
+
+.container a {
+  text-decoration: none;         /* Remove underline */
+  color: #0d0d0d;                /* Custom color instead of blue */
+  font-weight: bold;             /* Make it bold */
+  font-family: 'Arial', sans-serif; /* Change font style */
+  padding: 5px 10px;             /* Add padding */
+  border: 2px solid #04131b;     /* Optional border */
+  border-radius: 8px;            /* Rounded corners */
+  background-color: #ffffff;     /* Light background */
+  transition: all 0.3s ease;     /* Smooth hover effect */
+}
+
+.container a:hover {
+  background-color:#003366;     /* Background changes on hover */
+  color: white;                  /* Text color changes on hover */
+  transform: scale(1.05);        /* Slight zoom effect */
+}
+.container{
+  display: flex;              /* Arrange links in a row */
+  justify-content: center;    /* Center the whole row */
+  gap: 40px;                  /* Space between each link */
+  list-style: none;           /* Remove bullet points if using <ul> */
+  padding: 0;
+  line-height: 3;
+}
+
+
+
+.card {
+  background:none;
+  border: radius 0;
+  box-shadow: none;
+  padding: 20px;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cardFadeIn 1s forwards;
+  animation-delay: 0.3s;
+}
+
+h2 {
+  color: #0077b6;
+  margin-bottom: 10px;
+}
+
+footer {
+  background: #003366;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes cardFadeIn {
+  to {opacity: 1; transform: translateY(0);}
+}
+/* Fish Animation */
+.fish {
+  position: absolute;
+  width: 80px;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: jump 3s ease-in-out infinite;
+}
+
